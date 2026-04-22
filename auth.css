@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Auth Pages Specific Styles (Login / Signup)
+   ========================================================================== */
+
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left Side - Visual/Branding */
+.auth-hero {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9)), url('https://images.unsplash.com/photo-1586528116311-ad8ed7c80a30?q=80&w=1470&auto=format&fit=crop') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4rem;
+  color: var(--text-light);
+}
+
+.auth-hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.auth-hero h1 span {
+  color: var(--accent-color);
+}
+
+.auth-hero p {
+  font-size: 1.125rem;
+  max-width: 400px;
+  opacity: 0.9;
+}
+
+/* Right Side - Form */
+.auth-form-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-card);
+  padding: 2rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card h2 {
+  font-size: 1.875rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.auth-card > p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.auth-card .btn-primary {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.auth-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+#msg {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ef4444; /* red for errors usually, success handled via JS */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .auth-layout {
+    flex-direction: column;
+  }
+  .auth-hero {
+    padding: 2rem;
+    min-height: 300px;
+  }
+  .auth-hero h1 {
+    font-size: 2rem;
+  }
+}

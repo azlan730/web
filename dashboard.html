@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Transpo Logistics</title>
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <i class="ph-fill ph-truck"></i>
+      <span>Transpo</span>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="active">
+          <a href="#"><i class="ph ph-squares-four"></i> Dashboard</a>
+        </li>
+        <li>
+          <a href="#"><i class="ph ph-package"></i> Shipments</a>
+        </li>
+        <li>
+          <a href="#"><i class="ph ph-steering-wheel"></i> Drivers</a>
+        </li>
+        <li>
+          <a href="#"><i class="ph ph-map-pin"></i> Tracking</a>
+        </li>
+        <li>
+          <a href="#"><i class="ph ph-chart-bar"></i> Reports</a>
+        </li>
+        <li>
+          <a href="#"><i class="ph ph-gear"></i> Settings</a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="search-bar">
+          <i class="ph ph-magnifying-glass"></i>
+          <input type="text" placeholder="Search shipments, drivers...">
+        </div>
+      </div>
+      
+      <div class="topbar-right">
+        <button class="btn-logout" onclick="logout()">
+          <i class="ph ph-sign-out"></i> Logout
+        </button>
+        <div class="user-profile">
+          <div class="avatar" id="userAvatar">U</div>
+          <span id="userName">User Name</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Body -->
+    <div class="dashboard-body">
+      
+      <div class="dashboard-header">
+        <h2>Overview</h2>
+        <p>Monitor your logistics and fleet operations</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span>Total Shipments</span>
+            <div class="kpi-icon blue"><i class="ph ph-package"></i></div>
+          </div>
+          <div class="kpi-value">1,248</div>
+          <div class="kpi-trend up"><i class="ph ph-trend-up"></i> +12.5% this month</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span>Revenue</span>
+            <div class="kpi-icon green"><i class="ph ph-currency-dollar"></i></div>
+          </div>
+          <div class="kpi-value">$45,200</div>
+          <div class="kpi-trend up"><i class="ph ph-trend-up"></i> +8.2% this month</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span>Active Drivers</span>
+            <div class="kpi-icon orange"><i class="ph ph-steering-wheel"></i></div>
+          </div>
+          <div class="kpi-value">45</div>
+          <div class="kpi-trend down"><i class="ph ph-trend-down"></i> -2.0% this week</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span>Pending Deliveries</span>
+            <div class="kpi-icon purple"><i class="ph ph-clock"></i></div>
+          </div>
+          <div class="kpi-value">18</div>
+          <div class="kpi-trend up"><i class="ph ph-trend-up"></i> +5.0% today</div>
+        </div>
+      </div>
+
+      <!-- Grid Sections -->
+      <div class="content-grid">
+        
+        <!-- Recent Shipments Table -->
+        <div class="section-card">
+          <div class="section-header">
+            <h3>Recent Shipments</h3>
+            <button class="btn-sm">View All</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tracking ID</th>
+                <th>Route</th>
+                <th>Driver</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#TRK-001</td>
+                <td>Lahore → Islamabad</td>
+                <td>Ali Khan</td>
+                <td><span class="badge delivered"><i class="ph ph-check-circle"></i> Delivered</span></td>
+              </tr>
+              <tr>
+                <td>#TRK-002</td>
+                <td>Karachi → Lahore</td>
+                <td>Ahmed Raza</td>
+                <td><span class="badge transit"><i class="ph ph-truck"></i> In Transit</span></td>
+              </tr>
+              <tr>
+                <td>#TRK-003</td>
+                <td>Multan → Faisalabad</td>
+                <td>Usman Ali</td>
+                <td><span class="badge pending"><i class="ph ph-clock"></i> Pending</span></td>
+              </tr>
+              <tr>
+                <td>#TRK-004</td>
+                <td>Quetta → Karachi</td>
+                <td>Zain Malik</td>
+                <td><span class="badge delivered"><i class="ph ph-check-circle"></i> Delivered</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column" style="display: flex; flex-direction: column; gap: 1.5rem;">
+          
+          <!-- Recent Activity -->
+          <div class="section-card">
+            <div class="section-header">
+              <h3>Activity Feed</h3>
+            </div>
+            <div class="list-group">
+              <div class="list-item">
+                <div class="item-icon" style="color: #10b981; background: #f0fdf4;"><i class="ph ph-check-circle"></i></div>
+                <div class="item-info">
+                  <div class="item-title">Shipment #TRK-001 Delivered</div>
+                  <div class="item-desc">2 mins ago in Islamabad</div>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="item-icon" style="color: #3b82f6; background: #eff6ff;"><i class="ph ph-steering-wheel"></i></div>
+                <div class="item-info">
+                  <div class="item-title">Driver Ahmed Assigned</div>
+                  <div class="item-desc">15 mins ago for #TRK-002</div>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="item-icon" style="color: #f97316; background: #fff7ed;"><i class="ph ph-warning-circle"></i></div>
+                <div class="item-info">
+                  <div class="item-title">Route Alert</div>
+                  <div class="item-desc">Heavy traffic reported near Multan</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Drivers -->
+          <div class="section-card">
+            <div class="section-header">
+              <h3>Top Drivers</h3>
+            </div>
+            <div class="list-group">
+              <div class="list-item">
+                <div class="item-icon" style="background: url('https://i.pravatar.cc/100?img=11') center/cover;"></div>
+                <div class="item-info">
+                  <div class="item-title">Ali Khan</div>
+                  <div class="item-desc">120 Trips Completed</div>
+                </div>
+                <div class="item-meta" style="color: #f59e0b;"><i class="ph-fill ph-star"></i> 4.9</div>
+              </div>
+              <div class="list-item">
+                <div class="item-icon" style="background: url('https://i.pravatar.cc/100?img=12') center/cover;"></div>
+                <div class="item-info">
+                  <div class="item-title">Usman Ali</div>
+                  <div class="item-desc">115 Trips Completed</div>
+                </div>
+                <div class="item-meta" style="color: #f59e0b;"><i class="ph-fill ph-star"></i> 4.8</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
